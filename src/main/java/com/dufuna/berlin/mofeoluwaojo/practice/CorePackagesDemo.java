@@ -49,7 +49,7 @@ public class CorePackagesDemo {
             writer.write("Price: " + price + "\n");
             System.out.println("Wrote data using java.io.FileWriter to: " + ioFile.getName());
         } catch (IOException e) {
-            System.out.println("IO Error: " + e.getMessage());
+            System.err.println("IO Error: " + e.getMessage());
         }
 
         System.out.println("\n=== 4. java.net Demo ===");
@@ -60,7 +60,7 @@ public class CorePackagesDemo {
             System.out.println("Path: " + listingUri.getPath());
             System.out.println("Query: " + listingUri.getQuery());
         } catch (URISyntaxException e) {
-            System.out.println("Invalid URI: " + e.getMessage());
+            System.err.println("Invalid URI: " + e.getMessage());
         }
 
         System.out.println("\n=== 5. java.nio Demo ===");
@@ -73,7 +73,7 @@ public class CorePackagesDemo {
             // Clean up the temporary file
             Files.deleteIfExists(nioPath);
         } catch (IOException e) {
-            System.out.println("NIO Error: " + e.getMessage());
+            System.err.println("NIO Error: " + e.getMessage());
         }
     }
 }

@@ -3,6 +3,10 @@ package com.dufuna.berlin.mofeoluwaojo.lekki;
 
 import com.dufuna.berlin.mofeoluwaojo.model.LekkiProperty;
 import com.dufuna.berlin.mofeoluwaojo.service.MockLekkiPropertyService;
+import com.dufuna.berlin.mofeoluwaojo.service.LekkiPropertyService;
+import java.time.LocalDate;
+import java.util.List;
+
 
 public class MockLekkiPropertyApp {
 

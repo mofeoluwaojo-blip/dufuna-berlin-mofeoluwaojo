@@ -21,17 +21,23 @@ public class MockLekkiPropertyApp {
             property.setNumberOfToilets(5);
             property.setNumberOfBathrooms(3);
             property.setOwner("Owner" + i);
-            property.setDescription("Luxury duplex #" + 1);
+            property.setDescription("Luxury duplex #" + i);
             property.setValidFrom(LocalDate.now());
             property.setValidTo(LocalDate.now().plusYears(1));
 
             // Save each property through the service
             service.saveProperty(property);
         }
+        LekkiProperty singleProperty = service.getProperty(99L);
+        if (singleProperty != null) {
+            System.out.println("Found: " + singleProperty.getAddress());
+        } else {
+            System.out.println("No property found with that ID.");
+        }
         // 4. Retrieve a single property using its ID
         System.out.println("\n--- Single Property Retrieved (ID: 3) ---");
-        LekkiProperty singleProperty = service.getProperty(3L);
-        System.out.println(singleProperty);
+        LekkiProperty retrievedProperty = service.getProperty(3L);
+        System.out.println(retrievedProperty);
 
         // 5. Retrieve all saved properties
         System.out.println("\n--- All Saved Properties ---");

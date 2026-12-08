@@ -6,6 +6,9 @@ import com.dufuna.berlin.mofeoluwaojo.lekki.repository.SimpleLekkiPropertyReposi
 import java.util.List;
 
 public class MockLekkiPropertyService implements LekkiPropertyService {
+
+
+
     private final SimpleLekkiPropertyRepository repository = new SimpleLekkiPropertyRepositoryImpl();
     @Override
     public LekkiProperty saveProperty(LekkiProperty property) {

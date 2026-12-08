@@ -1,28 +1,46 @@
-
 package com.dufuna.berlin.mofeoluwaojo.lekki;
-
 import com.dufuna.berlin.mofeoluwaojo.model.LekkiProperty;
 import com.dufuna.berlin.mofeoluwaojo.service.MockLekkiPropertyService;
 import com.dufuna.berlin.mofeoluwaojo.service.LekkiPropertyService;
 import java.time.LocalDate;
 import java.util.List;
-
-
 public class MockLekkiPropertyApp {
 
     public static void main(String[] args) {
+        LekkiPropertyService service =  new MockLekkiPropertyService();
 
-        // 1. Create a LekkiProperty object
-        LekkiProperty property = new LekkiProperty();
+        //create multiple LekkiProperty objects using a for loop
+        for(int i = 1; i<=5; i++){
+            LekkiProperty property = new LekkiProperty();
+            property.setPropertyId((long)i);
+            property.setAddress(i + "Owen Road, Merridale street west");
+            property.setType("Duplex");
+            property.setNumberOfBedrooms(7);
+            property.setNumberOfSittingRooms(2);
+            property.setNumberOfKitchens(2);
+            property.setNumberOfToilets(5);
+            property.setNumberOfBathrooms(3);
+            property.setOwner("Owner" + i);
+            property.setDescription("Luxury duplex #" + 1);
+            property.setValidFrom(LocalDate.now());
+            property.setValidTo(LocalDate.now().plusYears(1));
 
-        // 2. Create the service object
-        MockLekkiPropertyService service = new MockLekkiPropertyService();
+            // Save each property through the service
+            service.saveProperty(property);
+        }
+        // 4. Retrieve a single property using its ID
+        System.out.println("\n--- Single Property Retrieved (ID: 3) ---");
+        LekkiProperty singleProperty = service.getProperty(3L);
+        System.out.println(singleProperty);
 
-        // 3. Save the property
-        service.saveProperty(property);
+        // 5. Retrieve all saved properties
+        System.out.println("\n--- All Saved Properties ---");
+        List<LekkiProperty> allProperties = service.getProperties();
 
-        // 4. Retrieve the property
-        service.getProperty(property.getPropertyId());
-
+        // 6. Print the retrieved property records to the console
+        for (LekkiProperty prop : allProperties) {
+            System.out.println(prop);
+        }
     }
+
 }

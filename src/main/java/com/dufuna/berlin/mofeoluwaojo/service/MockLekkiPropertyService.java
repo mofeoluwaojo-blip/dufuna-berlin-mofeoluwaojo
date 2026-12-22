@@ -1,13 +1,8 @@
 package com.dufuna.berlin.mofeoluwaojo.service;
 
-import com.dufuna.berlin.mofeoluwaojo.model.LekkiProperty;
-<<<<<<< Updated upstream
-
-public class MockLekkiPropertyService implements LekkiPropertyService {
-
-=======
 import com.dufuna.berlin.mofeoluwaojo.lekki.repository.SimpleLekkiPropertyRepository;
 import com.dufuna.berlin.mofeoluwaojo.lekki.repository.SimpleLekkiPropertyRepositoryImpl;
+import com.dufuna.berlin.mofeoluwaojo.model.LekkiProperty;
 
 import java.util.List;
 
@@ -25,25 +20,22 @@ public class MockLekkiPropertyService implements LekkiPropertyService {
         this.repository = repository;
     }
 
->>>>>>> Stashed changes
     @Override
     public void saveProperty(LekkiProperty property) {
         System.out.println("MockLekkiPropertyService.saveProperty called");
+        repository.save(property);
     }
 
     @Override
     public LekkiProperty getProperty(Long propertyId) {
         System.out.println("MockLekkiPropertyService.getProperty called");
-        return null;
+        return repository.findById(propertyId);
     }
-<<<<<<< Updated upstream
-=======
 
     @Override
     public List<LekkiProperty> getProperties() {
         System.out.println("MockLekkiPropertyService.getProperties called");
         return repository.findAll();
-
     }
 
     @Override
@@ -51,6 +43,4 @@ public class MockLekkiPropertyService implements LekkiPropertyService {
         System.out.println("MockLekkiPropertyService.updateProperty called");
         return repository.update(property);
     }
-
->>>>>>> Stashed changes
 }

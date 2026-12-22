@@ -1,6 +1,7 @@
 package com.dufuna.berlin.mofeoluwaojo.service;
 
 import com.dufuna.berlin.mofeoluwaojo.model.LekkiProperty;
+import java.util.List;
 
 public interface LekkiPropertyService {
 
@@ -8,10 +9,7 @@ public interface LekkiPropertyService {
 
     LekkiProperty getProperty(Long propertyId);
 
-<<<<<<< Updated upstream
-=======
     List<LekkiProperty> getProperties();
 
     LekkiProperty updateProperty(LekkiProperty property);
->>>>>>> Stashed changes
 }
